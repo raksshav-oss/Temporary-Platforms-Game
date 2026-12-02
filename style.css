@@ -1,0 +1,545 @@
+
+/* =========================================
+   GLOBAL STYLES
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+
+    background: #172b27;
+
+    color: white;
+
+    font-family: 'Trebuchet MS', Arial, sans-serif;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+}
+
+
+/* =========================================
+   GAME CONTAINER
+========================================= */
+
+.game-container {
+    width: 100%;
+
+    max-width: 900px;
+
+    padding: 25px;
+
+    background: linear-gradient(
+        145deg,
+        #254b3b,
+        #203d35
+    );
+
+    border: 2px solid #80c987;
+
+    border-radius: 20px;
+
+    text-align: center;
+
+    box-shadow: 0 10px 35px rgba(0,0,0,0.4);
+}
+
+h1 {
+    color: #ffe69a;
+
+    margin-bottom: 7px;
+
+    font-size: 29px;
+}
+
+.subtitle {
+    color: #b8e9c1;
+
+    font-size: 13px;
+
+    margin-bottom: 20px;
+
+    letter-spacing: 1px;
+}
+
+
+/* =========================================
+   GAME INFORMATION
+========================================= */
+
+.game-info {
+    display: flex;
+
+    justify-content: space-around;
+
+    gap: 10px;
+
+    margin-bottom: 15px;
+
+    font-size: 18px;
+
+    font-weight: bold;
+
+    color: #ffffff;
+}
+
+
+/* =========================================
+   GAME CANVAS
+========================================= */
+
+canvas {
+    display: block;
+
+    width: 100%;
+
+    height: auto;
+
+    background: #87ceeb;
+
+    border: 4px solid #a5e8c1;
+
+    border-radius: 12px;
+}
+
+
+/* =========================================
+   GAME MESSAGE
+========================================= */
+
+#gameMessage {
+    margin: 15px 0;
+
+    min-height: 25px;
+
+    font-size: 17px;
+
+    font-weight: bold;
+
+    color: #ffe69a;
+}
+
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.buttons {
+    margin: 12px;
+}
+
+button {
+    padding: 13px 25px;
+
+    margin: 5px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background: #ffe69a;
+
+    color: #254b3b;
+
+    font-size: 15px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.25s ease;
+}
+
+button:hover {
+    transform: translateY(-3px);
+
+    background: #ffffff;
+
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+
+/* =========================================
+   GAME CONTROLS
+========================================= */
+
+.controls {
+    margin-top: 15px;
+
+    color: #d5ead9;
+
+    font-size: 13px;
+
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   POPUP OVERLAY
+========================================= */
+
+.popup-overlay {
+    position: fixed;
+
+    inset: 0;
+
+    background: rgba(9, 30, 23, 0.88);
+
+    display: none;
+
+    justify-content: center;
+
+    align-items: center;
+
+    z-index: 1000;
+
+    padding: 20px;
+}
+
+.popup-overlay.show {
+    display: flex;
+
+    animation: fadeIn 0.4s ease;
+}
+
+
+/* =========================================
+   POPUP CARD
+========================================= */
+
+.popup-card {
+    position: relative;
+
+    width: 100%;
+
+    max-width: 490px;
+
+    padding: 32px 25px;
+
+    text-align: center;
+
+    border-radius: 25px;
+
+    border: 3px solid #b7ed9b;
+
+    background: linear-gradient(
+        145deg,
+        #174d3c,
+        #286b4c,
+        #193d36
+    );
+
+    box-shadow:
+        0 0 25px rgba(100,230,140,0.3),
+        0 0 65px rgba(255,220,120,0.2);
+
+    animation: popupAppear 0.6s ease;
+
+    z-index: 2;
+}
+
+.popup-icon {
+    font-size: 55px;
+
+    margin-bottom: 12px;
+
+    animation: trophyBounce 1.5s infinite;
+}
+
+.popup-tag {
+    display: inline-block;
+
+    padding: 8px 16px;
+
+    background: rgba(255,230,154,0.15);
+
+    color: #ffe69a;
+
+    border-radius: 20px;
+
+    font-size: 11px;
+
+    font-weight: bold;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 17px;
+}
+
+.popup-card h2 {
+    color: #ffe69a;
+
+    font-size: 28px;
+
+    margin-bottom: 12px;
+}
+
+.popup-card h3 {
+    color: #a5e8c1;
+
+    font-size: 20px;
+
+    margin-bottom: 12px;
+}
+
+.popup-description {
+    color: #e4f3e8;
+
+    font-size: 14px;
+
+    line-height: 1.7;
+
+    margin-bottom: 20px;
+}
+
+
+/* =========================================
+   WELCOME INSTRUCTIONS
+========================================= */
+
+.instructions {
+    background: rgba(255,255,255,0.12);
+
+    border: 1px solid rgba(255,255,255,0.2);
+
+    border-radius: 15px;
+
+    padding: 14px;
+
+    margin-bottom: 22px;
+
+    text-align: left;
+
+    color: #ffffff;
+
+    font-size: 13px;
+
+    line-height: 2.2;
+}
+
+#startAdventureButton {
+    background: linear-gradient(
+        90deg,
+        #ffe69a,
+        #a5e8c1
+    );
+
+    color: #174d3c;
+
+    font-size: 16px;
+
+    padding: 15px 30px;
+}
+
+
+/* =========================================
+   VICTORY POPUP
+========================================= */
+
+.victory-card {
+    border-color: #ffd166;
+
+    background: linear-gradient(
+        145deg,
+        #174d3c,
+        #286b4c,
+        #193d36
+    );
+}
+
+.victory-card h2 {
+    color: #ffd166;
+}
+
+.result-box {
+    display: flex;
+
+    justify-content: space-around;
+
+    gap: 15px;
+
+    background: rgba(255,255,255,0.1);
+
+    border: 1px solid rgba(255,255,255,0.2);
+
+    border-radius: 15px;
+
+    padding: 20px 10px;
+
+    margin-bottom: 22px;
+}
+
+.result-box div {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+.result-box span {
+    color: #d5ead9;
+
+    font-size: 11px;
+
+    letter-spacing: 1px;
+}
+
+.result-box strong {
+    color: #ffd166;
+
+    font-size: 28px;
+}
+
+.victory-buttons {
+    display: flex;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+}
+
+.victory-buttons button {
+    margin: 0;
+
+    padding: 13px 18px;
+}
+
+#playAgainButton {
+    background: #a5e8c1;
+
+    color: #174d3c;
+}
+
+#continueButton {
+    background: #ffd166;
+
+    color: #174d3c;
+}
+
+
+/* =========================================
+   CONFETTI
+========================================= */
+
+#confettiContainer {
+    position: absolute;
+
+    inset: 0;
+
+    overflow: hidden;
+
+    pointer-events: none;
+
+    z-index: 1;
+}
+
+.confetti-piece {
+    position: absolute;
+
+    top: -15px;
+
+    width: 9px;
+
+    height: 14px;
+
+    animation: confettiFall 3s linear forwards;
+}
+
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes popupAppear {
+    from {
+        opacity: 0;
+
+        transform: scale(0.7) translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes trophyBounce {
+    0%, 100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+
+    50% {
+        transform: translateY(-10px) rotate(5deg);
+    }
+}
+
+@keyframes confettiFall {
+    to {
+        transform: translateY(105vh) rotate(720deg);
+
+        opacity: 0;
+    }
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .game-container {
+        padding: 12px;
+    }
+
+    h1 {
+        font-size: 21px;
+    }
+
+    .game-info {
+        font-size: 13px;
+    }
+
+    .popup-card {
+        padding: 25px 16px;
+    }
+
+    .popup-card h2 {
+        font-size: 23px;
+    }
+
+    .popup-icon {
+        font-size: 43px;
+    }
+
+    .result-box strong {
+        font-size: 23px;
+    }
+}
