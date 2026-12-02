@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>G0528 - Temporary Platforms</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="game-container">
+
+        <h1>G0528: Temporary Platforms</h1>
+
+        <div class="game-info">
+            <div>Level: <span id="level">1</span></div>
+            <div>Score: <span id="score">0</span></div>
+            <div>Time: <span id="timer">60</span>s</div>
+        </div>
+
+        <canvas id="gameCanvas" width="800" height="450">
+            Your browser does not support Canvas.
+        </canvas>
+
+<!-- START WELCOME POPUP -->
+<div id="startPopup" class="popup-overlay">
+
+    <div class="victory-card start-card">
+
+        <div class="trophy">🌸🦋</div>
+
+        <div class="victory-tag">
+            A MAGICAL ADVENTURE AWAITS
+        </div>
+
+        <h2>WELCOME, EXPLORER!</h2>
+
+        <p class="congratulations">
+            Mia's Magical Forest
+        </p>
+
+        <p class="victory-description">
+            Help Mia cross the magical forest!
+            Create temporary platforms, avoid
+            obstacles and reach the enchanted destination.
+        </p>
+
+        <div class="start-instructions">
+
+            <p>⬅️ ➡️ Move: Arrow Keys / A and D</p>
+
+            <p>⬆️ Jump: SPACE</p>
+
+            <p>✨ Create Platform: E</p>
+
+        </div>
+
+        <div class="victory-buttons">
+
+            <button id="startAdventureButton">
+                🌳 Start Adventure
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+<!-- END START WELCOME POPUP -->
+
+
+        <p id="gameMessage">
+            Press Start Game to begin!
+        </p>
+
+
+<!-- Victory Popup -->
+<div id="victoryPopup" class="popup-overlay">
+
+    <div class="victory-card">
+
+        <div class="trophy">🏆</div>
+
+        <div class="victory-tag">MISSION ACCOMPLISHED</div>
+
+        <h2>LEVEL COMPLETED!</h2>
+
+        <p class="congratulations">
+            Congratulations, Champion!
+        </p>
+
+        <p class="victory-description">
+            Amazing work! You conquered the temporary platforms
+            and reached your destination.
+        </p>
+
+        <div class="result-box">
+            <div>
+                <span>YOUR SCORE</span>
+                <strong id="finalScore">0</strong>
+            </div>
+
+            <div>
+                <span>TIME REMAINING</span>
+                <strong id="finalTime">0s</strong>
+            </div>
+        </div>
+
+        <div class="victory-buttons">
+            <button id="playAgainButton">↻ Play Again</button>
+            <button id="continueButton">Continue →</button>
+        </div>
+
+    </div>
+
+    <div id="confettiContainer"></div>
+
+</div>
+
+
+        <div class="buttons">
+            <button id="startButton">Start Game</button>
+            <button id="restartButton">Restart</button>
+        </div>
+
+        <div class="controls">
+            <p>← → or A / D : Move</p>
+            <p>SPACE or ↑ : Jump</p>
+            <p>E : Create Temporary Platform</p>
+        </div>
+
+    </main>
+
+    <script src="game.js"></script>
+
+</body>
+</html>
