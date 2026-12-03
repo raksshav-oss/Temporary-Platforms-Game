@@ -3006,3 +3006,46 @@ let level5LastSecond = 0;
 // ======================================================
 // END OF LEVEL 5 COMMIT 1
 // ======================================================
+
+// ======================================================
+// LEVEL 5 - COMMIT 2
+// CREATE THREE MAGICAL FLOWER OBJECTS
+// ======================================================
+
+function initializeLevel5Flowers() {
+
+    level5Flowers = [
+
+        {
+            x: 150,
+            y: 350,
+            width: 25,
+            height: 35,
+            collected: false
+        },
+
+        {
+            x: 380,
+            y: 280,
+            width: 25,
+            height: 35,
+            collected: false
+        },
+
+        {
+            x: 650,
+            y: 350,
+            width: 25,
+            height: 35,
+            collected: false
+        }
+
+    ];
+
+    level5FlowersCollected = 0;
+
+}
+
+// ======================================================
+// END OF LEVEL 5 COMMIT 2
+// ======================================================
