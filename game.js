@@ -2300,3 +2300,42 @@ function drawLevel4Keys() {
     });
 
 }
+
+// ======================================================
+// LEVEL 4 - COMMIT 4
+// MAGICAL KEY COLLECTION AND SCORING
+// ======================================================
+
+function collectLevel4Keys() {
+
+    level4Keys.forEach(function (key) {
+
+        if (key.collected) {
+            return;
+        }
+
+        if (
+            player.x < key.x + key.width &&
+            player.x + player.width > key.x &&
+            player.y < key.y + key.height &&
+            player.y + player.height > key.y
+        ) {
+
+            key.collected = true;
+
+            level4KeysCollected++;
+
+            score += 25;
+
+            scoreDisplay.textContent = score;
+
+            message.textContent =
+                "Magical key collected! " +
+                level4KeysCollected +
+                " / 3 keys";
+
+        }
+
+    });
+
+}
