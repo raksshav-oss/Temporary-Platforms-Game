@@ -701,7 +701,29 @@ function drawFlyingOwl() {
 
     ctx.restore();
 }
+// ======================================================
+// LEVEL 3 - MOVE FLYING OWL
+// ======================================================
 
+function updateFlyingOwl() {
+
+    if (currentLevel !== 3) return;
+
+    flyingOwl.x += flyingOwl.speed * flyingOwl.direction;
+
+    // Reverse direction at the right boundary
+    if (flyingOwl.x >= 700) {
+        flyingOwl.x = 700;
+        flyingOwl.direction = -1;
+    }
+
+    // Reverse direction at the left boundary
+    if (flyingOwl.x <= 200) {
+        flyingOwl.x = 200;
+        flyingOwl.direction = 1;
+    }
+
+}
 // ======================================================
 // LEVEL 2: DRAW MOVING THORN
 // ======================================================
@@ -1402,6 +1424,13 @@ function updateGame() {
         }
 
     }
+    // LEVEL 3: FLYING OWL MOVEMENT
+
+if (currentLevel === 3) {
+
+    updateFlyingOwl();
+
+}
     // LEVEL 3: MOONSTONE COLLECTION
 
 if (currentLevel === 3) {
