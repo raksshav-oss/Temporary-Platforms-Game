@@ -911,9 +911,14 @@ function drawFinish() {
     // Level 2 stays locked until both crystals are collected.
 
     const level2Locked =
-        currentLevel === 2 && crystalsCollected < 2;
+    currentLevel === 2 && crystalsCollected < 2;
 
-    ctx.fillStyle = level2Locked ? "#777777" : "#42E695";
+const level3Locked =
+    currentLevel === 3 && moonstonesCollected < 3;
+
+const exitLocked = level2Locked || level3Locked;
+
+    ctx.fillStyle = exitLocked ? "#777777" : "#42E695";
 
     ctx.fillRect(
         finish.x,
@@ -938,7 +943,7 @@ function drawFinish() {
     ctx.font = "bold 11px Arial";
 
     ctx.fillText(
-        level2Locked ? "LOCK" : "GO!",
+        exitLocked ? "LOCK" : "GO!",
         finish.x - 8,
         finish.y - 10
     );
@@ -1508,6 +1513,19 @@ if (currentLevel === 3) {
             return;
 
         }
+        if (currentLevel === 3) {
+
+    if (moonstonesCollected === 3) {
+
+        endGame(true);
+        return;
+
+    }
+
+    message.textContent =
+        "Collect all three moonstones to unlock the exit!";
+
+}
 
         message.textContent =
             "Collect both magical crystals before entering the exit!";
@@ -1697,6 +1715,69 @@ function startLevel2() {
 
     drawGame();
 
+    gameLoop();
+
+}
+// ======================================================
+// LEVEL 3 - START MOONLIGHT FOREST
+// ======================================================
+
+function startLevel3() {
+
+    cancelAnimationFrame(animationId);
+    clearInterval(timerInterval);
+
+    currentLevel = 3;
+
+    gameStarted = true;
+    gameOver = false;
+
+    player.x = 60;
+    player.y = 350;
+    player.velocityY = 0;
+    player.onGround = true;
+    player.standingPlatform = null;
+    player.facing = 1;
+
+    platforms = [];
+    keys = {};
+
+    scoreDisplay.textContent = score;
+
+    initializeMoonstones();
+
+    flyingOwl.x = 250;
+    flyingOwl.direction = 1;
+
+    magicalWind.active = false;
+
+    timeLeft = 45;
+    level3Time = 45;
+
+    levelDisplay.textContent = "3";
+    timerDisplay.textContent = timeLeft;
+
+    startPopup.classList.remove("show");
+    victoryPopup.classList.remove("show");
+
+    message.textContent =
+        "Level 3: Collect three moonstones and avoid the flying owl!";
+
+    timerInterval = setInterval(function() {
+
+        if (!gameStarted || gameOver) return;
+
+        timeLeft--;
+
+        timerDisplay.textContent = timeLeft;
+
+        if (timeLeft <= 0) {
+            endGame(false, "time");
+        }
+
+    }, 1000);
+
+    drawGame();
     gameLoop();
 
 }
@@ -1904,10 +1985,13 @@ continueButton.addEventListener("click", function() {
 
         startLevel2();
 
+    } else if (currentLevel === 2) {
+
+        startLevel3();
+
     } else {
 
         resetGame();
-
         startPopup.classList.add("show");
 
     }
