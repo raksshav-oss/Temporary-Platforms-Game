@@ -3160,3 +3160,46 @@ function initializeLevel5Thorns() {
 // ======================================================
 // END OF LEVEL 5 COMMIT 5
 // ======================================================
+
+// ======================================================
+// LEVEL 5 - COMMIT 6
+// DRAW THORN PATCHES
+// ======================================================
+
+function drawLevel5Thorns() {
+
+    for (const thorn of level5Thorns) {
+
+        // Thorn patch base
+        ctx.fillStyle = "#654321";
+
+        ctx.fillRect(
+            thorn.x,
+            thorn.y + 15,
+            thorn.width,
+            10
+        );
+
+        // Green thorns
+        ctx.fillStyle = "#228B22";
+
+        for (let i = 0; i < 5; i++) {
+
+            const thornX = thorn.x + 5 + i * 11;
+
+            ctx.beginPath();
+            ctx.moveTo(thornX, thorn.y + 18);
+            ctx.lineTo(thornX + 5, thorn.y);
+            ctx.lineTo(thornX + 10, thorn.y + 18);
+            ctx.closePath();
+            ctx.fill();
+
+        }
+
+    }
+
+}
+
+// ======================================================
+// END OF LEVEL 5 COMMIT 6
+// ======================================================
