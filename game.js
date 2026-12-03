@@ -68,7 +68,7 @@ forestImage.onload = function () {
 };
 
 forestImage.onerror = function () {
-    console.error("Forest image not found: images/forest_background.png");
+    console.error("Forest background not found: images/forest_background.png");
 };
 
 
@@ -197,13 +197,9 @@ function resetGame() {
 
     clearInterval(timerInterval);
 
-    // Reset popups
-
     victoryPopup.classList.remove("show");
 
     startPopup.classList.remove("show");
-
-    // Reset player
 
     player.x = 60;
     player.y = 350;
@@ -216,13 +212,9 @@ function resetGame() {
 
     player.facing = 1;
 
-    // Reset temporary platforms
-
     platforms = [];
 
     keys = {};
-
-    // Reset score and timer
 
     score = 0;
 
@@ -230,15 +222,11 @@ function resetGame() {
 
     currentLevel = 1;
 
-    // Reset Level 2 objects
-
     crystals = [];
     crystalsCollected = 0;
 
     thornHazard.x = 260;
     thornHazard.direction = 1;
-
-    // Restore the original Level 1 victory-popup wording
 
     victoryPopup.querySelector("h2").textContent = "YOU DID IT, MIA!";
 
@@ -250,13 +238,9 @@ function resetGame() {
 
     continueButton.textContent = "CONTINUE →";
 
-    // Reset game state
-
     gameStarted = false;
 
     gameOver = false;
-
-    // Update HTML
 
     levelDisplay.textContent = currentLevel;
 
@@ -266,8 +250,6 @@ function resetGame() {
 
     message.textContent =
         "Welcome to Mia's Magical Forest!";
-
-    // Draw initial scene
 
     drawGame();
 
@@ -291,8 +273,6 @@ function drawBackground() {
         );
 
     } else {
-
-        // Fallback background
 
         const gradient = ctx.createLinearGradient(
             0,
@@ -327,8 +307,6 @@ function drawGround() {
 
     grounds.forEach(ground => {
 
-        // Soil
-
         ctx.fillStyle = "#98633C";
 
         ctx.fillRect(
@@ -337,8 +315,6 @@ function drawGround() {
             ground.width,
             ground.height
         );
-
-        // Grass
 
         ctx.fillStyle = "#55B94B";
 
@@ -349,8 +325,6 @@ function drawGround() {
             12
         );
 
-        // Grass highlight
-
         ctx.fillStyle = "#A2E66A";
 
         ctx.fillRect(
@@ -359,8 +333,6 @@ function drawGround() {
             ground.width,
             4
         );
-
-        // Small grass details
 
         ctx.strokeStyle = "#3C963F";
 
@@ -397,8 +369,6 @@ function drawMushroom() {
 
     const my = obstacle.y;
 
-    // Mushroom stem
-
     ctx.fillStyle = "#F5D9A5";
 
     ctx.fillRect(
@@ -408,8 +378,6 @@ function drawMushroom() {
         obstacle.height - 8
     );
 
-    // Stem shadow
-
     ctx.fillStyle = "#D6B77C";
 
     ctx.fillRect(
@@ -418,8 +386,6 @@ function drawMushroom() {
         5,
         23
     );
-
-    // Mushroom cap
 
     ctx.fillStyle = "#E85D65";
 
@@ -437,15 +403,11 @@ function drawMushroom() {
 
     ctx.fill();
 
-    // Mushroom cap outline
-
     ctx.strokeStyle = "#B83D4C";
 
     ctx.lineWidth = 2;
 
     ctx.stroke();
-
-    // White spots
 
     ctx.fillStyle = "#FFFFFF";
 
@@ -458,8 +420,6 @@ function drawMushroom() {
     ctx.arc(mx, my - 1, 4, 0, Math.PI * 2);
 
     ctx.fill();
-
-    // Green moss
 
     ctx.fillStyle = "#65B84B";
 
@@ -483,8 +443,6 @@ function drawPlatforms() {
 
         if (platform.used) return;
 
-        // Golden platform
-
         ctx.fillStyle = "#F6A623";
 
         ctx.fillRect(
@@ -493,8 +451,6 @@ function drawPlatforms() {
             platform.width,
             platform.height
         );
-
-        // Border
 
         ctx.strokeStyle = "#FFF3B0";
 
@@ -507,8 +463,6 @@ function drawPlatforms() {
             platform.height
         );
 
-        // Magical highlight
-
         ctx.fillStyle = "#FFE66D";
 
         ctx.fillRect(
@@ -517,8 +471,6 @@ function drawPlatforms() {
             platform.width - 10,
             3
         );
-
-        // Sparkle decoration
 
         ctx.fillStyle = "#FFFFFF";
 
@@ -533,9 +485,6 @@ function drawPlatforms() {
     });
 
 }
-
-
-
 // ======================================================
 // LEVEL 2: DRAW COLLECTIBLE CRYSTALS
 // ======================================================
@@ -549,7 +498,6 @@ function drawCrystals() {
         ctx.save();
 
         ctx.shadowColor = "#65E8FF";
-
         ctx.shadowBlur = 16;
 
         ctx.fillStyle = "#51D9F5";
@@ -557,130 +505,31 @@ function drawCrystals() {
         ctx.beginPath();
 
         ctx.moveTo(crystal.x, crystal.y - 15);
-
-        ctx.lineTo(crystal.x + 12, crystal.y);
-
-        ctx.lineTo(crystal.x, crystal.y + 15);
-
-        ctx.lineTo(crystal.x - 12, crystal.y);
-
-        ctx.closePath();
-
-        ctx.fill();
-
-        ctx.strokeStyle = "#FFFFFF";
-
-        ctx.lineWidth = 2;
-
-        ctx.stroke();
-
-        ctx.restore();
-
-        // Crystal sparkle
-
-        ctx.fillStyle = "#FFFFFF";
-
-        ctx.font = "12px Arial";
-
-        ctx.fillText(
-            "✦",
-            crystal.x - 4,
-            crystal.y - 20
-        );
-
-    });
-
-}
-
-
-// ======================================================
-// LEVEL 2: DRAW MOVING THORN
-// ======================================================
-
-function drawThornHazard() {
-
-    if (currentLevel !== 2) return;
-
-    ctx.fillStyle = "#6B2638";
-
-    ctx.beginPath();
-
-    ctx.moveTo(thornHazard.x, thornHazard.y + thornHazard.height);
-
-    ctx.lineTo(
-        thornHazard.x + 10,
-        thornHazard.y
-    );
-
-    ctx.lineTo(
-        thornHazard.x + 20,
-        thornHazard.y + thornHazard.height
-    );
-
-    ctx.lineTo(
-        thornHazard.x + 30,
-        thornHazard.y
-    );
-
-    ctx.lineTo(
-        thornHazard.x + 40,
-        thornHazard.y + thornHazard.height
-    );
-
-    ctx.lineTo(
-        thornHazard.x + 50,
-        thornHazard.y
-    );
-
-    ctx.lineTo(
-        thornHazard.x + thornHazard.width,
-        thornHazard.y + thornHazard.height
-    );
-
-    ctx.closePath();
-
-    ctx.fill();
-
-    ctx.strokeStyle = "#E65B73";
-
-    ctx.lineWidth = 2;
-
-    ctx.stroke();
-
-}
-// ======================================================
-// LEVEL 2: DRAW COLLECTIBLE CRYSTALS
-// ======================================================
-
-function drawCrystals() {
-    crystals.forEach(crystal => {
-        if (crystal.collected) return;
-
-        ctx.save();
-        ctx.shadowColor = "#65E8FF";
-        ctx.shadowBlur = 16;
-
-        ctx.fillStyle = "#51D9F5";
-        ctx.beginPath();
-        ctx.moveTo(crystal.x, crystal.y - 15);
         ctx.lineTo(crystal.x + 12, crystal.y);
         ctx.lineTo(crystal.x, crystal.y + 15);
         ctx.lineTo(crystal.x - 12, crystal.y);
+
         ctx.closePath();
         ctx.fill();
 
         ctx.shadowBlur = 0;
+
         ctx.fillStyle = "#E8FFFF";
+
         ctx.beginPath();
+
         ctx.moveTo(crystal.x, crystal.y - 10);
         ctx.lineTo(crystal.x + 4, crystal.y);
         ctx.lineTo(crystal.x, crystal.y + 7);
         ctx.lineTo(crystal.x - 4, crystal.y);
+
         ctx.closePath();
         ctx.fill();
 
         ctx.restore();
+
     });
+
 }
 
 
@@ -689,13 +538,16 @@ function drawCrystals() {
 // ======================================================
 
 function drawThornHazard() {
+
     if (currentLevel !== 2) return;
 
     ctx.save();
+
     ctx.shadowColor = "#C77DFF";
     ctx.shadowBlur = 12;
 
     ctx.fillStyle = "#7044A1";
+
     ctx.fillRect(
         thornHazard.x,
         thornHazard.y + 5,
@@ -706,17 +558,22 @@ function drawThornHazard() {
     ctx.fillStyle = "#C77DFF";
 
     for (let i = 0; i < 5; i++) {
+
         const spikeX = thornHazard.x + 3 + i * 12;
 
         ctx.beginPath();
+
         ctx.moveTo(spikeX, thornHazard.y + 7);
         ctx.lineTo(spikeX + 5, thornHazard.y - 7);
         ctx.lineTo(spikeX + 10, thornHazard.y + 7);
+
         ctx.closePath();
         ctx.fill();
+
     }
 
     ctx.restore();
+
 }
 
 
@@ -725,19 +582,25 @@ function drawThornHazard() {
 // ======================================================
 
 function updateThornHazard() {
+
     if (currentLevel !== 2) return;
 
     thornHazard.x += thornHazard.speed * thornHazard.direction;
 
     if (thornHazard.x >= 555) {
+
         thornHazard.x = 555;
         thornHazard.direction = -1;
+
     }
 
     if (thornHazard.x <= 235) {
+
         thornHazard.x = 235;
         thornHazard.direction = 1;
+
     }
+
 }
 
 
@@ -746,26 +609,38 @@ function updateThornHazard() {
 // ======================================================
 
 function collectCrystals() {
+
     crystals.forEach(crystal => {
+
         if (crystal.collected) return;
 
         const crystalBounds = {
+
             x: crystal.x - 12,
             y: crystal.y - 15,
             width: 24,
             height: 30
+
         };
 
         if (isColliding(player, crystalBounds)) {
+
             crystal.collected = true;
+
             crystalsCollected++;
+
             score += 25;
+
             scoreDisplay.textContent = score;
 
-            message.textContent =
-                "Crystal collected! " + crystalsCollected + " / 2";
+            message.textContent = crystalsCollected === 2
+                ? "Both crystals collected! The exit is now unlocked!"
+                : "Crystal collected! " + crystalsCollected + " / 2";
+
         }
+
     });
+
 }
 
 
@@ -775,9 +650,13 @@ function collectCrystals() {
 
 function drawFinish() {
 
-    // Green destination gate
+    // Level 1 keeps its original green gate.
+    // Level 2 stays locked until both crystals are collected.
 
-    ctx.fillStyle = "#42E695";
+    const level2Locked =
+        currentLevel === 2 && crystalsCollected < 2;
+
+    ctx.fillStyle = level2Locked ? "#777777" : "#42E695";
 
     ctx.fillRect(
         finish.x,
@@ -785,8 +664,6 @@ function drawFinish() {
         finish.width,
         finish.height
     );
-
-    // Gate border
 
     ctx.strokeStyle = "#FFFFFF";
 
@@ -799,15 +676,13 @@ function drawFinish() {
         finish.height
     );
 
-    // Finish label
-
     ctx.fillStyle = "#FFFFFF";
 
-    ctx.font = "bold 13px Arial";
+    ctx.font = "bold 11px Arial";
 
     ctx.fillText(
-        "GO!",
-        finish.x - 2,
+        level2Locked ? "LOCK" : "GO!",
+        finish.x - 8,
         finish.y - 10
     );
 
@@ -865,8 +740,6 @@ function drawMia() {
 
     } else {
 
-        // Fallback character
-
         ctx.fillStyle = "#70E1FF";
 
         ctx.fillRect(
@@ -892,32 +765,58 @@ function drawGame() {
     drawBackground();
 
     ctx.fillStyle = "#FFFFFF";
+
     ctx.font = "bold 15px Arial";
+
     ctx.shadowColor = "rgba(0,0,0,0.7)";
+
     ctx.shadowBlur = 4;
 
     if (currentLevel === 1) {
-        ctx.fillText("E = CREATE MAGIC PLATFORM", 20, 30);
+
+        ctx.fillText(
+            "E = CREATE MAGIC PLATFORM",
+            20,
+            30
+        );
+
     } else {
-        ctx.fillText("COLLECT BOTH CRYSTALS • AVOID THE THORN", 20, 30);
-        ctx.fillText("CRYSTALS: " + crystalsCollected + " / 2", 625, 30);
+
+        ctx.fillText(
+            "COLLECT BOTH CRYSTALS • AVOID THE THORN",
+            20,
+            30
+        );
+
+        ctx.fillText(
+            "CRYSTALS: " + crystalsCollected + " / 2",
+            625,
+            30
+        );
+
     }
 
     ctx.shadowBlur = 0;
 
     drawGround();
+
     drawMushroom();
+
     drawPlatforms();
 
     if (currentLevel === 2) {
+
         drawCrystals();
+
         drawThornHazard();
+
     }
 
     drawFinish();
-    drawMia();
-}
 
+    drawMia();
+
+}
 
 
 // ======================================================
@@ -927,8 +826,6 @@ function drawGame() {
 function createPlatform() {
 
     if (!gameStarted || gameOver) return;
-
-    // Allow only one unused platform
 
     const existingPlatform = platforms.some(
         platform => !platform.used
@@ -943,8 +840,6 @@ function createPlatform() {
 
     }
 
-    // Platform position
-
     let platformX;
 
     if (player.facing === 1) {
@@ -957,17 +852,14 @@ function createPlatform() {
 
     }
 
-    // Keep platform inside the gap
-
     platformX = Math.max(
         185,
         Math.min(platformX, 515)
     );
 
-    // Create platform
-
     // Level 1 keeps its original platform height.
-    // Level 2 alternates between two higher platform positions.
+    // Level 2 uses higher platform positions.
+
     const platformY = currentLevel === 1
         ? 330
         : (player.x < 350 ? 320 : 285);
@@ -1032,7 +924,7 @@ document.addEventListener("keydown", function(event) {
 
     ) {
 
-        // Remove the temporary platform after use
+        // Remove the temporary platform after use.
 
         if (player.standingPlatform) {
 
@@ -1136,8 +1028,6 @@ function checkLanding(surface, previousY) {
     return false;
 
 }
-
-
 // ======================================================
 // 18. UPDATE GAME PHYSICS
 // ======================================================
@@ -1145,7 +1035,6 @@ function checkLanding(surface, previousY) {
 function updateGame() {
 
     if (!gameStarted || gameOver) return;
-
 
     const previousY = player.y;
 
@@ -1174,21 +1063,18 @@ function updateGame() {
     }
 
 
-    // Screen boundaries
+    // SCREEN BOUNDARIES
 
     player.x = Math.max(
-
         0,
-
         Math.min(
             player.x,
             canvas.width - player.width
         )
-
     );
 
 
-    // Apply gravity
+    // APPLY GRAVITY
 
     player.velocityY += gravity;
 
@@ -1197,7 +1083,7 @@ function updateGame() {
     player.onGround = false;
 
 
-    // Ground collision
+    // GROUND COLLISION
 
     grounds.forEach(ground => {
 
@@ -1210,15 +1096,13 @@ function updateGame() {
     });
 
 
-    // Mushroom collision
+    // MUSHROOM COLLISION
 
     if (checkLanding(obstacle, previousY)) {
 
         player.standingPlatform = null;
 
     }
-
-    // Prevent walking through mushroom sides
 
     else if (isColliding(player, obstacle)) {
 
@@ -1227,7 +1111,7 @@ function updateGame() {
     }
 
 
-    // Temporary platform collision
+    // TEMPORARY PLATFORM COLLISION
 
     platforms.forEach(platform => {
 
@@ -1236,8 +1120,6 @@ function updateGame() {
         if (checkLanding(platform, previousY)) {
 
             player.standingPlatform = platform;
-
-            // Award score once
 
             if (!platform.scored) {
 
@@ -1257,7 +1139,7 @@ function updateGame() {
     });
 
 
-    // Remove the used platform when Mia leaves it
+    // REMOVE USED PLATFORM WHEN MIA LEAVES IT
 
     if (player.standingPlatform) {
 
@@ -1281,14 +1163,14 @@ function updateGame() {
     }
 
 
-    // Remove used platforms
+    // REMOVE USED PLATFORMS
 
     platforms = platforms.filter(
         platform => !platform.used
     );
 
 
-    // Level 2: move the thorn, collect crystals, and detect hazard contact.
+    // LEVEL 2: THORN AND CRYSTALS
 
     if (currentLevel === 2) {
 
@@ -1307,7 +1189,7 @@ function updateGame() {
     }
 
 
-    // Player falls off screen
+    // PLAYER FALLS OFF SCREEN
 
     if (player.y > canvas.height) {
 
@@ -1318,8 +1200,7 @@ function updateGame() {
     }
 
 
-    // Check destination.
-    // Level 2 requires both crystals before the exit can be used.
+    // CHECK DESTINATION
 
     if (isColliding(player, finish)) {
 
@@ -1377,14 +1258,19 @@ function startGame() {
     if (gameStarted) return;
 
     if (gameOver) {
+
         resetGame();
+
     }
 
     currentLevel = 1;
+
     startPopup.classList.remove("show");
+
     victoryPopup.classList.remove("show");
 
     gameStarted = true;
+
     gameOver = false;
 
     message.textContent =
@@ -1431,8 +1317,8 @@ function startLevel2() {
 
     gameOver = false;
 
-    // Keep the score earned in Level 1.
-    // Reset Mia and the Level 2 challenge.
+
+    // RESET MIA FOR LEVEL 2
 
     player.x = 60;
 
@@ -1446,11 +1332,20 @@ function startLevel2() {
 
     player.facing = 1;
 
+
+    // RESET PLATFORMS AND KEYS
+
     platforms = [];
 
     keys = {};
 
+
+    // LEVEL 2 TIMER
+
     timeLeft = 50;
+
+
+    // RESET CRYSTALS
 
     crystalsCollected = 0;
 
@@ -1462,9 +1357,15 @@ function startLevel2() {
 
     ];
 
+
+    // RESET MOVING THORN
+
     thornHazard.x = 235;
 
     thornHazard.direction = 1;
+
+
+    // UPDATE GAME DISPLAY
 
     levelDisplay.textContent = "2";
 
@@ -1472,12 +1373,19 @@ function startLevel2() {
 
     timerDisplay.textContent = timeLeft;
 
+
+    // HIDE POPUPS
+
     startPopup.classList.remove("show");
 
     victoryPopup.classList.remove("show");
 
+
     message.textContent =
         "Level 2: collect both crystals and avoid the moving thorn!";
+
+
+    // START LEVEL 2 TIMER
 
     clearInterval(timerInterval);
 
@@ -1497,6 +1405,7 @@ function startLevel2() {
 
     }, 1000);
 
+
     drawGame();
 
     gameLoop();
@@ -1504,7 +1413,6 @@ function startLevel2() {
 }
 
 
-
 // ======================================================
 // 21. WIN AND LOSE
 // ======================================================
@@ -1521,11 +1429,13 @@ function endGame(won, reason = "") {
 
     cancelAnimationFrame(animationId);
 
+
     if (won) {
 
         document.getElementById("finalScore").textContent = score;
 
         document.getElementById("finalTime").textContent = timeLeft + "s";
+
 
         if (currentLevel === 1) {
 
@@ -1554,6 +1464,7 @@ function endGame(won, reason = "") {
             continueButton.textContent = "PLAY AGAIN";
 
         }
+
 
         victoryPopup.classList.add("show");
 
@@ -1586,7 +1497,6 @@ function endGame(won, reason = "") {
     drawGame();
 
 }
-
 
 
 // ======================================================
@@ -1717,198 +1627,11 @@ continueButton.addEventListener("click", function() {
 
 resetGame();
 
-// Display welcome popup automatically
-
-startPopup.classList.add("show");
-
-console.log(
-    "Mia's Magical Forest Adventure initialized successfully!"
-);
-// ======================================================
-// 21. WIN AND LOSE
-// ======================================================
-
-function endGame(won, reason = "") {
-
-    if (gameOver) return;
-
-    gameOver = true;
-    gameStarted = false;
-
-    clearInterval(timerInterval);
-    cancelAnimationFrame(animationId);
-
-    if (won) {
-
-        document.getElementById("finalScore").textContent = score;
-        document.getElementById("finalTime").textContent = timeLeft + "s";
-
-        if (currentLevel === 1) {
-
-            victoryPopup.querySelector("h2").textContent =
-                "LEVEL 1 COMPLETED!";
-
-            victoryPopup.querySelector(".congratulations").textContent =
-                "Wonderful work, Mia!";
-
-            victoryPopup.querySelector(".victory-description").textContent =
-                "You crossed the first part of the Magical Forest. A harder challenge awaits you in Level 2!";
-
-            continueButton.textContent = "CONTINUE TO LEVEL 2 →";
-
-        } else {
-
-            victoryPopup.querySelector("h2").textContent =
-                "MAGICAL FOREST SAVED!";
-
-            victoryPopup.querySelector(".congratulations").textContent =
-                "You are a forest hero, Mia!";
-
-            victoryPopup.querySelector(".victory-description").textContent =
-                "You collected both crystals, avoided the moving thorn and reached the enchanted exit. Amazing adventure!";
-
-            continueButton.textContent = "PLAY AGAIN";
-
-        }
-
-        victoryPopup.classList.add("show");
-        launchConfetti();
-
-        message.textContent =
-            "Congratulations! You completed the level!";
-
-    } else {
-
-        if (reason === "thorn") {
-            message.textContent =
-                "Oh no! The moving thorn caught Mia. Press Restart to try again!";
-        } else if (reason === "time") {
-            message.textContent =
-                "Time is up! Press Restart and try again.";
-        } else {
-            message.textContent =
-                "Oh no! Mia fell. Press Restart to try again!";
-        }
-
-    }
-
-    drawGame();
-}
-
-
-// ======================================================
-// 22. CONFETTI
-// ======================================================
-
-function launchConfetti() {
-
-    const container =
-        document.getElementById("confettiContainer");
-
-    container.innerHTML = "";
-
-    const colors = [
-        "#FFD166",
-        "#70E1FF",
-        "#FF6B6B",
-        "#42E695",
-        "#C77DFF",
-        "#FFFFFF"
-    ];
-
-    for (let i = 0; i < 100; i++) {
-
-        const piece = document.createElement("div");
-
-        piece.className = "confetti-piece";
-
-        piece.style.left =
-            Math.random() * 100 + "%";
-
-        piece.style.backgroundColor =
-            colors[Math.floor(Math.random() * colors.length)];
-
-        piece.style.animationDelay =
-            Math.random() * 2 + "s";
-
-        piece.style.animationDuration =
-            (2 + Math.random() * 2) + "s";
-
-        container.appendChild(piece);
-
-    }
-
-}
-
-
-// ======================================================
-// 23. START ADVENTURE BUTTON
-// ======================================================
-
-startAdventureButton.addEventListener("click", function() {
-    startGame();
-});
-
-
-// ======================================================
-// 24. START GAME BUTTON
-// ======================================================
-
-startButton.addEventListener("click", function() {
-    startPopup.classList.remove("show");
-    startGame();
-});
-
-
-// ======================================================
-// 25. RESTART BUTTON
-// ======================================================
-
-restartButton.addEventListener("click", function() {
-    resetGame();
-    startPopup.classList.add("show");
-});
-
-
-// ======================================================
-// 26. PLAY AGAIN BUTTON
-// ======================================================
-
-playAgainButton.addEventListener("click", function() {
-    resetGame();
-    startPopup.classList.add("show");
-});
-
-
-// ======================================================
-// 27. CONTINUE BUTTON
-// ======================================================
-
-continueButton.addEventListener("click", function() {
-
-    victoryPopup.classList.remove("show");
-
-    if (currentLevel === 1) {
-        startLevel2();
-    } else {
-        resetGame();
-        startPopup.classList.add("show");
-    }
-
-});
-
-
-// ======================================================
-// 28. INITIALIZE GAME
-// ======================================================
-
-// Draw the game before the player starts
-
-resetGame();
 
 // Display welcome popup automatically
 
 startPopup.classList.add("show");
+
 
 console.log(
     "Mia's Magical Forest Adventure initialized successfully!"
