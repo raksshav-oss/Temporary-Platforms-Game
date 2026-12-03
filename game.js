@@ -2507,3 +2507,71 @@ function updateFallingCrystals() {
     });
 
 }
+
+// ======================================================
+// LEVEL 4 - COMMIT 8
+// MOVING PLATFORM AND COLLISION DETECTION
+// ======================================================
+
+function updateLevel4MovingPlatform() {
+
+    // Move the platform horizontally
+    level4MovingPlatform.x +=
+        level4MovingPlatform.speed *
+        level4MovingPlatform.direction;
+
+    // Reverse at the right boundary
+    if (
+        level4MovingPlatform.x +
+        level4MovingPlatform.width >= 750
+    ) {
+        level4MovingPlatform.direction = -1;
+    }
+
+    // Reverse at the left boundary
+    if (level4MovingPlatform.x <= 50) {
+        level4MovingPlatform.direction = 1;
+    }
+
+}
+
+function drawLevel4MovingPlatform() {
+
+    ctx.save();
+
+    ctx.fillStyle = "#B76EFF";
+    ctx.shadowColor = "#D9A5FF";
+    ctx.shadowBlur = 15;
+
+    ctx.fillRect(
+        level4MovingPlatform.x,
+        level4MovingPlatform.y,
+        level4MovingPlatform.width,
+        level4MovingPlatform.height
+    );
+
+    ctx.restore();
+
+}
+
+function checkLevel4PlatformCollision() {
+
+    const platform = level4MovingPlatform;
+
+    const playerBottom = player.y + player.height;
+
+    const horizontalOverlap =
+        player.x + player.width > platform.x &&
+        player.x < platform.x + platform.width;
+
+    const landingOnPlatform =
+        playerBottom >= platform.y &&
+        playerBottom <= platform.y + platform.height + 8;
+
+    if (horizontalOverlap && landingOnPlatform) {
+
+        player.y = platform.y - player.height;
+
+    }
+
+}
