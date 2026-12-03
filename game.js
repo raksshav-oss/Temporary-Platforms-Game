@@ -2575,3 +2575,76 @@ function checkLevel4PlatformCollision() {
     }
 
 }
+
+// ======================================================
+// LEVEL 4 - COMMIT 9
+// 40-SECOND TIMER AND EXIT UNLOCKING
+// ======================================================
+
+let level4LastSecond = 0;
+
+function startLevel4Timer() {
+
+    level4Time = 40;
+    level4LastSecond = Date.now();
+
+    timerDisplay.textContent = level4Time;
+
+}
+
+function updateLevel4Timer() {
+
+    if (currentLevel !== 4 || !gameRunning) {
+        return;
+    }
+
+    const currentTime = Date.now();
+
+    if (currentTime - level4LastSecond >= 1000) {
+
+        level4Time--;
+
+        level4LastSecond = currentTime;
+
+        timerDisplay.textContent = level4Time;
+
+        if (level4Time <= 0) {
+
+            level4Time = 0;
+
+            endGame(false, "time");
+
+        }
+
+    }
+
+}
+
+function isLevel4ExitUnlocked() {
+
+    return level4KeysCollected === 3;
+
+}
+
+function checkLevel4Exit() {
+
+    if (
+        currentLevel === 4 &&
+        isLevel4ExitUnlocked() &&
+        player.x + player.width >= 750
+    ) {
+
+        endGame(true);
+
+    } else if (
+        currentLevel === 4 &&
+        player.x + player.width >= 750 &&
+        !isLevel4ExitUnlocked()
+    ) {
+
+        message.textContent =
+            "The cave exit is locked! Collect all 3 magical keys!";
+
+    }
+
+}
