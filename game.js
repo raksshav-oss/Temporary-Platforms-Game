@@ -2339,3 +2339,58 @@ function collectLevel4Keys() {
     });
 
 }
+
+// ======================================================
+// LEVEL 4 - COMMIT 5
+// ROLLING ROCK GRAPHICS
+// ======================================================
+
+function drawRollingRock() {
+
+    ctx.save();
+
+    // Main rock body
+    ctx.fillStyle = "#777777";
+    ctx.beginPath();
+
+    ctx.arc(
+        rollingRock.x + rollingRock.width / 2,
+        rollingRock.y + rollingRock.height / 2,
+        rollingRock.width / 2,
+        0,
+        Math.PI * 2
+    );
+
+    ctx.fill();
+
+    // Rock outline
+    ctx.strokeStyle = "#444444";
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    // Stone details
+    ctx.fillStyle = "#555555";
+
+    ctx.beginPath();
+    ctx.arc(
+        rollingRock.x + 14,
+        rollingRock.y + 13,
+        5,
+        0,
+        Math.PI * 2
+    );
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.arc(
+        rollingRock.x + 30,
+        rollingRock.y + 29,
+        6,
+        0,
+        Math.PI * 2
+    );
+    ctx.fill();
+
+    ctx.restore();
+
+}
