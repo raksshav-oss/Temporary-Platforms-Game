@@ -626,6 +626,81 @@ function drawMoonstones() {
     });
 
 }
+// ======================================================
+// LEVEL 3 - DRAW FLYING OWL
+// ======================================================
+
+function drawFlyingOwl() {
+
+    if (currentLevel !== 3) return;
+
+    ctx.save();
+
+    // Owl wings
+    ctx.fillStyle = "#8B5A2B";
+
+    ctx.beginPath();
+    ctx.ellipse(
+        flyingOwl.x + 8,
+        flyingOwl.y + 20,
+        15, 8, -0.4, 0, Math.PI * 2
+    );
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.ellipse(
+        flyingOwl.x + 42,
+        flyingOwl.y + 20,
+        15, 8, 0.4, 0, Math.PI * 2
+    );
+    ctx.fill();
+
+    // Owl body
+    ctx.fillStyle = "#A96E3C";
+    ctx.beginPath();
+    ctx.ellipse(
+        flyingOwl.x + 25,
+        flyingOwl.y + 20,
+        18, 20, 0, 0, Math.PI * 2
+    );
+    ctx.fill();
+
+    // Face
+    ctx.fillStyle = "#F5E6C8";
+
+    ctx.beginPath();
+    ctx.arc(
+        flyingOwl.x + 17,
+        flyingOwl.y + 16,
+        9, 0, Math.PI * 2
+    );
+    ctx.arc(
+        flyingOwl.x + 33,
+        flyingOwl.y + 16,
+        9, 0, Math.PI * 2
+    );
+    ctx.fill();
+
+    // Eyes
+    ctx.fillStyle = "#222222";
+
+    ctx.beginPath();
+    ctx.arc(flyingOwl.x + 17, flyingOwl.y + 16, 3, 0, Math.PI * 2);
+    ctx.arc(flyingOwl.x + 33, flyingOwl.y + 16, 3, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Beak
+    ctx.fillStyle = "#F5B942";
+
+    ctx.beginPath();
+    ctx.moveTo(flyingOwl.x + 22, flyingOwl.y + 24);
+    ctx.lineTo(flyingOwl.x + 28, flyingOwl.y + 24);
+    ctx.lineTo(flyingOwl.x + 25, flyingOwl.y + 29);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.restore();
+}
 
 // ======================================================
 // LEVEL 2: DRAW MOVING THORN
@@ -948,6 +1023,7 @@ function drawGame() {
     if (currentLevel === 3) {
 
     drawMoonstones();
+    drawFlyingOwl();
 
 }
 
