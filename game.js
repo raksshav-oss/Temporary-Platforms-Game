@@ -3271,3 +3271,33 @@ function updateLevel5Timer() {
 // ======================================================
 // END OF LEVEL 5 COMMIT 8
 // ======================================================
+
+// ======================================================
+// LEVEL 5 - COMMIT 9
+// ADD FLOWER-BASED EXIT UNLOCKING
+// ======================================================
+
+function isLevel5ExitUnlocked() {
+
+    return level5FlowersCollected === 3;
+
+}
+
+function checkLevel5Exit() {
+
+    if (isLevel5ExitUnlocked()) {
+
+        endGame(true);
+
+    } else {
+
+        message.textContent =
+            "Collect all 3 magical flowers to unlock the exit!";
+
+    }
+
+}
+
+// ======================================================
+// END OF LEVEL 5 COMMIT 9
+// ======================================================
