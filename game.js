@@ -2648,3 +2648,344 @@ function checkLevel4Exit() {
     }
 
 }
+
+// ======================================================
+// LEVEL 4 - COMMIT 10
+// FINAL INTEGRATION AND VICTORY SCREEN
+// ======================================================
+
+// Save the existing working game functions
+const level4OriginalDrawGame = drawGame;
+const level4OriginalUpdateGame = updateGame;
+const level4OriginalEndGame = endGame;
+const level4OriginalDrawFinish = drawFinish;
+
+
+// 1. START LEVEL 4
+
+function startLevel4() {
+
+    cancelAnimationFrame(animationId);
+    clearInterval(timerInterval);
+
+    currentLevel = 4;
+
+    gameStarted = true;
+    gameOver = false;
+
+    player.x = 60;
+    player.y = 350;
+    player.velocityY = 0;
+    player.onGround = true;
+    player.standingPlatform = null;
+    player.facing = 1;
+
+    platforms = [];
+    keys = {};
+
+    initializeLevel4Keys();
+    initializeFallingCrystals();
+
+    rollingRock.x = 100;
+    rollingRock.y = 355;
+    rollingRock.direction = 1;
+
+    level4MovingPlatform.x = 250;
+    level4MovingPlatform.direction = 1;
+
+    level4OnMovingPlatform = false;
+
+    startLevel4Timer();
+
+    levelDisplay.textContent = "4";
+    timerDisplay.textContent = level4Time;
+    scoreDisplay.textContent = score;
+
+    startPopup.classList.remove("show");
+    victoryPopup.classList.remove("show");
+
+    message.textContent =
+        "Level 4: Collect 3 magical keys and escape the Crystal Cave!";
+
+    drawGame();
+    gameLoop();
+
+}
+
+
+// 2. CORRECT LEVEL 4 TIMER
+
+let level4OnMovingPlatform = false;
+
+updateLevel4Timer = function () {
+
+    if (currentLevel !== 4 || !gameStarted || gameOver) {
+        return;
+    }
+
+    if (Date.now() - level4LastSecond >= 1000) {
+
+        level4Time--;
+        level4LastSecond = Date.now();
+
+        timerDisplay.textContent = level4Time;
+
+        if (level4Time <= 0) {
+
+            level4Time = 0;
+            endGame(false, "time");
+
+        }
+
+    }
+
+};
+
+
+// 3. CONNECT LEVEL 4 DRAWING
+
+drawGame = function () {
+
+    level4OriginalDrawGame();
+
+    if (currentLevel !== 4) return;
+
+    // Level 4 instructions
+    ctx.save();
+
+    ctx.fillStyle = "rgba(20, 15, 55, 0.85)";
+    ctx.fillRect(5, 5, 490, 55);
+
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = "bold 14px Arial";
+
+    ctx.fillText(
+        "CRYSTAL CAVE: COLLECT 3 MAGICAL KEYS",
+        15,
+        25
+    );
+
+    ctx.fillStyle = "#FFD700";
+
+    ctx.fillText(
+        "KEYS: " + level4KeysCollected + " / 3",
+        15,
+        45
+    );
+
+    ctx.restore();
+
+    drawLevel4Keys();
+    drawRollingRock();
+    drawFallingCrystals();
+    drawLevel4MovingPlatform();
+
+};
+
+
+// 4. LOCK THE LEVEL 4 EXIT
+
+drawFinish = function () {
+
+    level4OriginalDrawFinish();
+
+    if (currentLevel === 4 && !isLevel4ExitUnlocked()) {
+
+        ctx.fillStyle = "#777777";
+
+        ctx.fillRect(
+            finish.x,
+            finish.y,
+            finish.width,
+            finish.height
+        );
+
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = "bold 10px Arial";
+
+        ctx.fillText(
+            "LOCK",
+            finish.x - 8,
+            finish.y - 10
+        );
+
+    }
+
+};
+
+
+// 5. CONNECT LEVEL 4 MOVEMENT AND COLLISIONS
+
+updateGame = function () {
+
+    if (currentLevel !== 4) {
+
+        level4OriginalUpdateGame();
+        return;
+
+    }
+
+    if (!gameStarted || gameOver) return;
+
+    const previousY = player.y;
+
+    // Move the special platform
+    updateLevel4MovingPlatform();
+
+    // Keep Mia on the moving platform
+    if (level4OnMovingPlatform) {
+
+        const stillOverPlatform =
+            player.x + player.width > level4MovingPlatform.x &&
+            player.x < level4MovingPlatform.x +
+            level4MovingPlatform.width;
+
+        if (stillOverPlatform && !keys["arrowleft"] && !keys["a"] &&
+            !keys["arrowright"] && !keys["d"]) {
+
+            player.x +=
+                level4MovingPlatform.speed *
+                level4MovingPlatform.direction;
+
+        } else {
+
+            level4OnMovingPlatform = false;
+
+        }
+
+    }
+
+    // Avoid the old Level 2 crystal exit condition
+    const oldCrystalCount = crystalsCollected;
+    crystalsCollected = 0;
+
+    level4OriginalUpdateGame();
+
+    crystalsCollected = oldCrystalCount;
+
+    if (!gameStarted || gameOver) return;
+
+    // Update Level 4 features
+    updateRollingRock();
+    updateFallingCrystals();
+    updateLevel4Timer();
+
+    collectLevel4Keys();
+
+    // Moving platform landing detection
+    const platform = level4MovingPlatform;
+
+    const horizontalOverlap =
+        player.x + player.width > platform.x &&
+        player.x < platform.x + platform.width;
+
+    const previousBottom = previousY + player.height;
+    const currentBottom = player.y + player.height;
+
+    if (
+        horizontalOverlap &&
+        previousBottom <= platform.y + 5 &&
+        currentBottom >= platform.y &&
+        player.velocityY >= 0
+    ) {
+
+        player.y = platform.y - player.height;
+        player.velocityY = 0;
+        player.onGround = true;
+        level4OnMovingPlatform = true;
+
+    }
+
+    // Rolling rock collision
+    if (isColliding(player, rollingRock)) {
+
+        endGame(false, "rock");
+        return;
+
+    }
+
+    // Falling crystal collision
+    for (const crystal of fallingCrystals) {
+
+        if (
+            crystal.active &&
+            isColliding(player, crystal)
+        ) {
+
+            endGame(false, "fallingCrystal");
+            return;
+
+        }
+
+    }
+
+    // Check the cave exit
+    if (isColliding(player, finish)) {
+
+        checkLevel4Exit();
+
+    }
+
+};
+
+
+// 6. LEVEL 4 VICTORY AND FAILURE MESSAGES
+
+endGame = function (won, reason = "") {
+
+    level4OriginalEndGame(won, reason);
+
+    if (currentLevel !== 4) return;
+
+    if (won) {
+
+        victoryPopup.querySelector("h2").textContent =
+            "CRYSTAL CAVE COMPLETED!";
+
+        victoryPopup.querySelector(".congratulations").textContent =
+            "You are a Crystal Cave Champion, Mia!";
+
+        victoryPopup.querySelector(".victory-description").textContent =
+            "You collected all three magical keys, escaped the rolling rock and falling crystals, and conquered the Crystal Cave!";
+
+        continueButton.textContent =
+            "LEVEL 4 COMPLETED!";
+
+    } else {
+
+        if (reason === "rock") {
+
+            message.textContent =
+                "The rolling rock caught Mia! Press Restart to try again.";
+
+        } else if (reason === "fallingCrystal") {
+
+            message.textContent =
+                "A falling crystal hit Mia! Press Restart to try again.";
+
+        }
+
+    }
+
+};
+
+
+// 7. MOVE FROM LEVEL 3 TO LEVEL 4
+
+continueButton.addEventListener("click", function (event) {
+
+    if (currentLevel === 3) {
+
+        event.preventDefault();
+        event.stopImmediatePropagation();
+
+        startLevel4();
+
+    }
+
+}, true);
+
+
+// ======================================================
+// END OF LEVEL 4 INTEGRATION
+// ======================================================
