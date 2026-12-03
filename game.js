@@ -207,7 +207,34 @@ const magicalWind = {
 };
 
 let level3Time = 45;
+// ======================================================
+// LEVEL 3 - CREATE MOONSTONES
+// ======================================================
 
+function initializeMoonstones() {
+
+    moonstones = [
+        {
+            x: 250,
+            y: 300,
+            collected: false
+        },
+        {
+            x: 420,
+            y: 250,
+            collected: false
+        },
+        {
+            x: 600,
+            y: 300,
+            collected: false
+        }
+    ];
+
+    moonstonesCollected = 0;
+
+    console.log("Three moonstones initialized!");
+}
 
 // ======================================================
 // 6. RESET GAME
