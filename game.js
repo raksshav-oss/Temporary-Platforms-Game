@@ -2422,3 +2422,88 @@ function updateRollingRock() {
     }
 
 }
+
+// ======================================================
+// LEVEL 4 - COMMIT 7
+// FALLING CRYSTAL OBSTACLES
+// ======================================================
+
+function initializeFallingCrystals() {
+
+    fallingCrystals = [
+
+        {
+            x: 220,
+            y: 50,
+            width: 25,
+            height: 35,
+            speed: 2,
+            active: true
+        },
+
+        {
+            x: 480,
+            y: 120,
+            width: 25,
+            height: 35,
+            speed: 2.5,
+            active: true
+        },
+
+        {
+            x: 680,
+            y: 20,
+            width: 25,
+            height: 35,
+            speed: 3,
+            active: true
+        }
+
+    ];
+
+}
+
+function drawFallingCrystals() {
+
+    fallingCrystals.forEach(function (crystal) {
+
+        if (!crystal.active) return;
+
+        ctx.save();
+
+        ctx.fillStyle = "#55E6FF";
+        ctx.shadowColor = "#00BFFF";
+        ctx.shadowBlur = 15;
+
+        ctx.beginPath();
+        ctx.moveTo(crystal.x + crystal.width / 2, crystal.y);
+        ctx.lineTo(crystal.x + crystal.width, crystal.y + 15);
+        ctx.lineTo(crystal.x + crystal.width / 2, crystal.y + crystal.height);
+        ctx.lineTo(crystal.x, crystal.y + 15);
+        ctx.closePath();
+
+        ctx.fill();
+
+        ctx.restore();
+
+    });
+
+}
+
+function updateFallingCrystals() {
+
+    fallingCrystals.forEach(function (crystal) {
+
+        if (!crystal.active) return;
+
+        crystal.y += crystal.speed;
+
+        if (crystal.y > 450) {
+
+            crystal.y = -crystal.height;
+
+        }
+
+    });
+
+}
