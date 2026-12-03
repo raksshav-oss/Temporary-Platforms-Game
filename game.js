@@ -1078,15 +1078,6 @@ function drawGame() {
     drawMoonstones();
     drawFlyingOwl();
 
-    ctx.fillStyle = "#FFFFFF";
-    ctx.font = "bold 15px Arial";
-
-    ctx.fillText(
-        "MOONSTONES: " + moonstonesCollected + " / 3",
-        625,
-        50
-    );
-
 }
 
     drawFinish();
@@ -1816,46 +1807,42 @@ function endGame(won, reason = "") {
         document.getElementById("finalTime").textContent = timeLeft + "s";
 
 
-       if (currentLevel === 1) {
+        if (currentLevel === 1) {
 
-    victoryPopup.querySelector("h2").textContent =
-        "LEVEL 1 COMPLETED!";
+            victoryPopup.querySelector("h2").textContent =
+                "LEVEL 1 COMPLETED!";
 
-    victoryPopup.querySelector(".congratulations").textContent =
-        "Wonderful work, Mia!";
+            victoryPopup.querySelector(".congratulations").textContent =
+                "Wonderful work, Mia!";
 
-    victoryPopup.querySelector(".victory-description").textContent =
-        "You crossed the first part of the Magical Forest. A harder challenge awaits you!";
+            victoryPopup.querySelector(".victory-description").textContent =
+                "You crossed the first part of the Magical Forest. A harder challenge awaits you in Level 2!";
 
-    continueButton.textContent = "CONTINUE TO LEVEL 2 →";
+            continueButton.textContent = "CONTINUE TO LEVEL 2 →";
 
-} else if (currentLevel === 2) {
+        } else {
 
-    victoryPopup.querySelector("h2").textContent =
-        "LEVEL 2 COMPLETED!";
+            victoryPopup.querySelector("h2").textContent =
+                "MAGICAL FOREST SAVED!";
 
-    victoryPopup.querySelector(".congratulations").textContent =
-        "Amazing work, Mia!";
+            victoryPopup.querySelector(".congratulations").textContent =
+                "You are a forest hero, Mia!";
 
-    victoryPopup.querySelector(".victory-description").textContent =
-        "You collected both magical crystals and escaped the moving thorn!";
+            victoryPopup.querySelector(".victory-description").textContent =
+                "You collected both crystals, avoided the moving thorn and reached the enchanted exit. Amazing adventure!";
 
-    continueButton.textContent = "CONTINUE TO LEVEL 3 →";
+            continueButton.textContent = "LEVEL 3 !";
 
-} else if (currentLevel === 3) {
+        }
 
-    victoryPopup.querySelector("h2").textContent =
-        "MOONLIGHT FOREST SAVED!";
 
-    victoryPopup.querySelector(".congratulations").textContent =
-        "You are a moonlight hero, Mia!";
+        victoryPopup.classList.add("show");
 
-    victoryPopup.querySelector(".victory-description").textContent =
-        "You collected all three moonstones, avoided the flying owl and conquered the Whispering Moonlight Forest!";
+        launchConfetti();
 
-    continueButton.textContent = "PLAY AGAIN";
+        message.textContent =
+            "Congratulations! You completed the level!";
 
-}
     } else {
 
         if (reason === "owl") {
@@ -1974,7 +1961,7 @@ restartButton.addEventListener("click", function() {
 
 
 // ======================================================
-// 26. PLAY AGAIN BUTTON
+// 26. PLAY AcontinueButton.addEventListener("click"GAIN BUTTON
 // ======================================================
 
 playAgainButton.addEventListener("click", function() {
@@ -2029,3 +2016,166 @@ startPopup.classList.add("show");
 console.log(
     "Mia's Magical Forest Adventure initialized successfully!"
 );
+
+// ======================================================
+// LEVEL 3 - ADDITIONAL ENHANCEMENTS
+// Existing Level 1 and Level 2 code remains unchanged.
+// ======================================================
+
+
+// 1. SAVE ORIGINAL FUNCTIONS
+
+const originalLevel3Start = startLevel3;
+const originalGameDraw = drawGame;
+const originalGameEnd = endGame;
+
+
+// 2. MAKE LEVEL 3 SLIGHTLY HARDER
+
+startLevel3 = function () {
+
+    originalLevel3Start();
+
+    // Increase flying owl speed
+    flyingOwl.speed = 2.8;
+
+    // Increase magical wind force
+    magicalWind.force = 1.0;
+
+    // Keep Level 3 timer at 45 seconds
+    timeLeft = 45;
+
+    timerDisplay.textContent = timeLeft;
+
+    message.textContent =
+        "Moonlight Forest: Watch out! The owl is faster!";
+
+};
+
+
+// 3. DISPLAY LEVEL 3 INSTRUCTIONS
+
+drawGame = function () {
+
+    originalGameDraw();
+
+    if (currentLevel === 3) {
+
+        ctx.save();
+
+        ctx.fillStyle = "rgba(20, 15, 55, 0.75)";
+
+        ctx.fillRect(10, 8, 500, 45);
+
+        ctx.fillStyle = "#FFFFFF";
+
+        ctx.font = "bold 13px Arial";
+
+        ctx.fillText(
+            "COLLECT 3 MOONSTONES • AVOID THE FLYING OWL",
+            20,
+            25
+        );
+
+        ctx.fillStyle = "#D9B8FF";
+
+        ctx.fillText(
+            "MOONSTONES: " + moonstonesCollected + " / 3",
+            20,
+            43
+        );
+
+        if (magicalWind.active) {
+
+            ctx.fillStyle = "#9CEBFF";
+
+            ctx.fillText(
+                "MAGICAL WIND ACTIVE!",
+                340,
+                43
+            );
+
+        }
+
+        ctx.restore();
+
+    }
+
+};
+
+
+// 4. CORRECT LEVEL 3 VICTORY CONDITION
+
+endGame = function (won, reason = "") {
+
+    // Prevent Level 3 victory until all moonstones are collected
+    if (
+        won &&
+        currentLevel === 3 &&
+        moonstonesCollected < 3
+    ) {
+
+        message.textContent =
+            "Collect all 3 moonstones before reaching the exit!";
+
+        return;
+
+    }
+
+    originalGameEnd(won, reason);
+
+    // Display a separate Level 3 victory message
+    if (won && currentLevel === 3) {
+
+        victoryPopup.querySelector("h2").textContent =
+            "MOONLIGHT FOREST COMPLETED!";
+
+        victoryPopup.querySelector(".congratulations").textContent =
+            "You are a Moonlight Champion, Mia!";
+
+        victoryPopup.querySelector(".victory-description").textContent =
+            "You collected all three glowing moonstones, escaped the faster flying owl and conquered the magical wind. Amazing adventure!";
+
+        continueButton.textContent =
+            "LEVEL 3 COMPLETED!";
+
+    }
+
+};
+
+
+// ======================================================
+// END OF LEVEL 3 ENHANCEMENTS
+// ======================================================
+
+// ======================================================
+// LEVEL 4 - CRYSTAL CAVE ADVENTURE
+// COMMIT 1 - LEVEL 4 VARIABLES AND INITIALIZATION
+// ======================================================
+
+let level4Keys = [];
+let level4KeysCollected = 0;
+
+let rollingRock = {
+    x: 100,
+    y: 390,
+    width: 45,
+    height: 45,
+    speed: 2.5,
+    direction: 1
+};
+
+let fallingCrystals = [];
+
+let level4Time = 40;
+
+let level4MovingPlatform = {
+    x: 250,
+    y: 300,
+    width: 110,
+    height: 14,
+    speed: 2,
+    direction: 1
+};
+
+console.log("Level 4 variables initialized!");
