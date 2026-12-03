@@ -3301,3 +3301,226 @@ function checkLevel5Exit() {
 // ======================================================
 // END OF LEVEL 5 COMMIT 9
 // ======================================================
+
+ // ======================================================
+ // LEVEL 5 - COMMIT 10
+ // FINAL INTEGRATION AND VICTORY SCREEN
+ // ======================================================
+
+ // Save existing working functions
+ const level5OriginalDrawGame = drawGame;
+ const level5OriginalUpdateGame = updateGame;
+ const level5OriginalDrawFinish = drawFinish;
+ const level5OriginalEndGame = endGame;
+
+
+ // 1. START LEVEL 5
+
+ function startLevel5() {
+
+     cancelAnimationFrame(animationId);
+     clearInterval(timerInterval);
+
+     currentLevel = 5;
+     gameStarted = true;
+     gameOver = false;
+
+     player.x = 60;
+     player.y = 350;
+     player.velocityY = 0;
+     player.onGround = true;
+     player.standingPlatform = null;
+     player.facing = 1;
+
+     platforms = [];
+     keys = {};
+
+     initializeLevel5Flowers();
+     initializeLevel5Thorns();
+
+     startLevel5Timer();
+
+     timeLeft = 50;
+
+     levelDisplay.textContent = "5";
+     timerDisplay.textContent = level5Time;
+     scoreDisplay.textContent = score;
+
+     startPopup.classList.remove("show");
+     victoryPopup.classList.remove("show");
+
+     message.textContent =
+         "Level 5: Collect 3 magical flowers and avoid the thorn patches!";
+
+     drawGame();
+     gameLoop();
+
+ }
+
+
+ // 2. CONNECT LEVEL 5 DRAWING
+
+ drawGame = function () {
+
+     level5OriginalDrawGame();
+
+     if (currentLevel !== 5) return;
+
+     drawLevel5Flowers();
+     drawLevel5Thorns();
+
+     ctx.save();
+
+     ctx.fillStyle = "rgba(20, 60, 25, 0.85)";
+     ctx.fillRect(5, 5, 390, 55);
+
+     ctx.fillStyle = "#FFFFFF";
+     ctx.font = "bold 14px Arial";
+
+     ctx.fillText(
+         "ENCHANTED FLOWER GARDEN",
+         15,
+         25
+     );
+
+     ctx.fillStyle = "#FFD700";
+
+     ctx.fillText(
+         "FLOWERS: " + level5FlowersCollected + " / 3",
+         15,
+         45
+     );
+
+     ctx.restore();
+
+ };
+
+
+ // 3. LOCK THE LEVEL 5 EXIT
+
+ drawFinish = function () {
+
+     level5OriginalDrawFinish();
+
+     if (currentLevel === 5 && !isLevel5ExitUnlocked()) {
+
+         ctx.fillStyle = "#777777";
+
+         ctx.fillRect(
+             finish.x,
+             finish.y,
+             finish.width,
+             finish.height
+         );
+
+         ctx.fillStyle = "#FFFFFF";
+         ctx.font = "bold 10px Arial";
+
+         ctx.fillText(
+             "LOCK",
+             finish.x - 8,
+             finish.y - 10
+         );
+
+     }
+
+ };
+
+
+ // 4. CONNECT FLOWERS, THORNS AND TIMER
+
+ updateGame = function () {
+
+     if (currentLevel !== 5) {
+
+         level5OriginalUpdateGame();
+         return;
+
+     }
+
+     if (!gameStarted || gameOver) return;
+
+     // Prevent the old Level 2 exit condition
+     const previousCrystalCount = crystalsCollected;
+     crystalsCollected = 0;
+
+     level5OriginalUpdateGame();
+
+     crystalsCollected = previousCrystalCount;
+
+     if (!gameStarted || gameOver) return;
+
+     // Collect flowers
+     collectLevel5Flowers();
+
+     // Check thorn collision
+     checkLevel5ThornCollision();
+
+     if (gameOver) return;
+
+     // Update timer
+     updateLevel5Timer();
+
+     if (gameOver) return;
+
+     // Check exit
+     if (isColliding(player, finish)) {
+
+         checkLevel5Exit();
+
+     }
+
+ };
+
+
+ // 5. LEVEL 5 VICTORY AND FAILURE MESSAGES
+
+ endGame = function (won, reason = "") {
+
+     level5OriginalEndGame(won, reason);
+
+     if (currentLevel !== 5) return;
+
+     if (won) {
+
+         victoryPopup.querySelector("h2").textContent =
+             "FLOWER GARDEN COMPLETED!";
+
+         victoryPopup.querySelector(".congratulations").textContent =
+             "You are a Flower Garden Champion, Mia!";
+
+         victoryPopup.querySelector(".victory-description").textContent =
+             "You collected all three magical flowers and safely crossed the Enchanted Flower Garden. Wonderful work!";
+
+         continueButton.textContent =
+             "LEVEL 5 COMPLETED!";
+
+     } else if (reason === "thorn") {
+
+         message.textContent =
+             "Mia touched a thorn patch! Press Restart to try again.";
+
+     }
+
+ };
+
+
+ // 6. MOVE FROM LEVEL 4 TO LEVEL 5
+
+ continueButton.addEventListener("click", function (event) {
+
+     if (currentLevel === 4) {
+
+         event.preventDefault();
+         event.stopImmediatePropagation();
+
+         startLevel5();
+
+     }
+
+ }, true);
+
+
+ // ======================================================
+ // END OF LEVEL 5 INTEGRATION
+ // ======================================================
