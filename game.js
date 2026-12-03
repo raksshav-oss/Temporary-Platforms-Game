@@ -2394,3 +2394,31 @@ function drawRollingRock() {
     ctx.restore();
 
 }
+
+// ======================================================
+// LEVEL 4 - COMMIT 6
+// ROLLING ROCK MOVEMENT
+// ======================================================
+
+function updateRollingRock() {
+
+    rollingRock.x +=
+        rollingRock.speed * rollingRock.direction;
+
+    // Reverse direction at the right boundary
+    if (
+        rollingRock.x + rollingRock.width >= 780
+    ) {
+
+        rollingRock.direction = -1;
+
+    }
+
+    // Reverse direction at the left boundary
+    if (rollingRock.x <= 20) {
+
+        rollingRock.direction = 1;
+
+    }
+
+}
