@@ -1078,6 +1078,15 @@ function drawGame() {
     drawMoonstones();
     drawFlyingOwl();
 
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = "bold 15px Arial";
+
+    ctx.fillText(
+        "MOONSTONES: " + moonstonesCollected + " / 3",
+        625,
+        50
+    );
+
 }
 
     drawFinish();
@@ -1807,42 +1816,46 @@ function endGame(won, reason = "") {
         document.getElementById("finalTime").textContent = timeLeft + "s";
 
 
-        if (currentLevel === 1) {
+       if (currentLevel === 1) {
 
-            victoryPopup.querySelector("h2").textContent =
-                "LEVEL 1 COMPLETED!";
+    victoryPopup.querySelector("h2").textContent =
+        "LEVEL 1 COMPLETED!";
 
-            victoryPopup.querySelector(".congratulations").textContent =
-                "Wonderful work, Mia!";
+    victoryPopup.querySelector(".congratulations").textContent =
+        "Wonderful work, Mia!";
 
-            victoryPopup.querySelector(".victory-description").textContent =
-                "You crossed the first part of the Magical Forest. A harder challenge awaits you in Level 2!";
+    victoryPopup.querySelector(".victory-description").textContent =
+        "You crossed the first part of the Magical Forest. A harder challenge awaits you!";
 
-            continueButton.textContent = "CONTINUE TO LEVEL 2 →";
+    continueButton.textContent = "CONTINUE TO LEVEL 2 →";
 
-        } else {
+} else if (currentLevel === 2) {
 
-            victoryPopup.querySelector("h2").textContent =
-                "MAGICAL FOREST SAVED!";
+    victoryPopup.querySelector("h2").textContent =
+        "LEVEL 2 COMPLETED!";
 
-            victoryPopup.querySelector(".congratulations").textContent =
-                "You are a forest hero, Mia!";
+    victoryPopup.querySelector(".congratulations").textContent =
+        "Amazing work, Mia!";
 
-            victoryPopup.querySelector(".victory-description").textContent =
-                "You collected both crystals, avoided the moving thorn and reached the enchanted exit. Amazing adventure!";
+    victoryPopup.querySelector(".victory-description").textContent =
+        "You collected both magical crystals and escaped the moving thorn!";
 
-            continueButton.textContent = "PLAY AGAIN";
+    continueButton.textContent = "CONTINUE TO LEVEL 3 →";
 
-        }
+} else if (currentLevel === 3) {
 
+    victoryPopup.querySelector("h2").textContent =
+        "MOONLIGHT FOREST SAVED!";
 
-        victoryPopup.classList.add("show");
+    victoryPopup.querySelector(".congratulations").textContent =
+        "You are a moonlight hero, Mia!";
 
-        launchConfetti();
+    victoryPopup.querySelector(".victory-description").textContent =
+        "You collected all three moonstones, avoided the flying owl and conquered the Whispering Moonlight Forest!";
 
-        message.textContent =
-            "Congratulations! You completed the level!";
+    continueButton.textContent = "PLAY AGAIN";
 
+}
     } else {
 
         if (reason === "owl") {
