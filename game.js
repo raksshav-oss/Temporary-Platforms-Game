@@ -736,7 +736,47 @@ function collectCrystals() {
     });
 
 }
+// ======================================================
+// LEVEL 3 - COLLECT MOONSTONES
+// ======================================================
 
+function collectMoonstones() {
+
+    moonstones.forEach(moonstone => {
+
+        if (moonstone.collected) return;
+
+        const moonstoneBounds = {
+            x: moonstone.x - 13,
+            y: moonstone.y - 18,
+            width: 26,
+            height: 36
+        };
+
+        if (isColliding(player, moonstoneBounds)) {
+
+            moonstone.collected = true;
+
+            moonstonesCollected++;
+
+            score += 25;
+
+            scoreDisplay.textContent = score;
+
+            message.textContent =
+                "Moonstone collected! " +
+                moonstonesCollected + " / 3";
+
+            if (moonstonesCollected === 3) {
+                message.textContent =
+                    "All three moonstones collected!";
+            }
+
+        }
+
+    });
+
+}
 
 // ======================================================
 // 11. DRAW FINISH DESTINATION
@@ -1286,6 +1326,13 @@ function updateGame() {
         }
 
     }
+    // LEVEL 3: MOONSTONE COLLECTION
+
+if (currentLevel === 3) {
+
+    collectMoonstones();
+
+}
 
 
     // PLAYER FALLS OFF SCREEN
