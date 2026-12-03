@@ -2179,3 +2179,47 @@ let level4MovingPlatform = {
 };
 
 console.log("Level 4 variables initialized!");
+
+// ======================================================
+// LEVEL 4 - COMMIT 2
+// CREATE MAGICAL KEY OBJECTS AND POSITIONS
+// ======================================================
+
+function initializeLevel4Keys() {
+
+    level4Keys = [
+
+        {
+            x: 150,
+            y: 340,
+            width: 25,
+            height: 35,
+            collected: false,
+            glow: 0
+        },
+
+        {
+            x: 390,
+            y: 250,
+            width: 25,
+            height: 35,
+            collected: false,
+            glow: 0
+        },
+
+        {
+            x: 650,
+            y: 340,
+            width: 25,
+            height: 35,
+            collected: false,
+            glow: 0
+        }
+
+    ];
+
+    level4KeysCollected = 0;
+
+    console.log("Three magical keys created for Level 4!");
+
+}
