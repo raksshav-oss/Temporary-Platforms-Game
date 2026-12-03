@@ -725,6 +725,32 @@ function updateFlyingOwl() {
 
 }
 // ======================================================
+// LEVEL 3 - MAGICAL WIND MECHANICS
+// ======================================================
+
+function updateMagicalWind() {
+
+    if (currentLevel !== 3) return;
+
+    // Activate and deactivate wind periodically
+    magicalWind.active = Math.floor(Date.now() / 3000) % 2 === 0;
+
+    if (magicalWind.active) {
+
+        player.x += magicalWind.force;
+
+        message.textContent = "Magical wind is pushing Mia!";
+
+    }
+
+    // Keep Mia inside the game screen
+    player.x = Math.max(
+        0,
+        Math.min(player.x, canvas.width - player.width)
+    );
+
+}
+// ======================================================
 // LEVEL 2: DRAW MOVING THORN
 // ======================================================
 
@@ -1429,6 +1455,8 @@ function updateGame() {
 if (currentLevel === 3) {
 
     updateFlyingOwl();
+
+    updateMagicalWind();
 
 }
     // LEVEL 3: MOONSTONE COLLECTION
