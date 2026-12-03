@@ -1452,11 +1452,21 @@ function updateGame() {
     }
     // LEVEL 3: FLYING OWL MOVEMENT
 
+// LEVEL 3: OWL AND MAGICAL WIND
+
 if (currentLevel === 3) {
 
     updateFlyingOwl();
 
     updateMagicalWind();
+
+    if (isColliding(player, flyingOwl)) {
+
+        endGame(false, "owl");
+
+        return;
+
+    }
 
 }
     // LEVEL 3: MOONSTONE COLLECTION
@@ -1754,7 +1764,14 @@ function endGame(won, reason = "") {
 
     } else {
 
-        if (reason === "thorn") {
+        if (reason === "owl") {
+
+    message.textContent =
+        "Oh no! The flying owl caught Mia. Press Restart to try again!";
+
+} else if (reason === "thorn") { 
+
+        
 
             message.textContent =
                 "Oh no! The moving thorn caught Mia. Press Restart to try again!";
