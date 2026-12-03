@@ -2223,3 +2223,80 @@ function initializeLevel4Keys() {
     console.log("Three magical keys created for Level 4!");
 
 }
+
+// ======================================================
+// LEVEL 4 - COMMIT 3
+// MAGICAL KEY GRAPHICS AND GLOW ANIMATION
+// ======================================================
+
+function drawLevel4Keys() {
+
+    level4Keys.forEach(function (key) {
+
+        if (key.collected) {
+            return;
+        }
+
+        key.glow += 0.08;
+
+        let glowSize = 12 + Math.sin(key.glow) * 5;
+
+        ctx.save();
+
+        // Magical glowing effect
+        ctx.shadowColor = "#FFD700";
+        ctx.shadowBlur = glowSize;
+
+        // Key handle
+        ctx.fillStyle = "#FFD700";
+        ctx.beginPath();
+        ctx.arc(
+            key.x + 8,
+            key.y + 8,
+            8,
+            0,
+            Math.PI * 2
+        );
+        ctx.fill();
+
+        // Handle centre
+        ctx.fillStyle = "#553300";
+        ctx.beginPath();
+        ctx.arc(
+            key.x + 8,
+            key.y + 8,
+            3,
+            0,
+            Math.PI * 2
+        );
+        ctx.fill();
+
+        // Key shaft
+        ctx.fillStyle = "#FFD700";
+        ctx.fillRect(
+            key.x + 14,
+            key.y + 6,
+            5,
+            23
+        );
+
+        // Key teeth
+        ctx.fillRect(
+            key.x + 17,
+            key.y + 23,
+            9,
+            4
+        );
+
+        ctx.fillRect(
+            key.x + 17,
+            key.y + 29,
+            7,
+            4
+        );
+
+        ctx.restore();
+
+    });
+
+}
