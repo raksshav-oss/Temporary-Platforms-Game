@@ -2989,3 +2989,20 @@ continueButton.addEventListener("click", function (event) {
 // ======================================================
 // END OF LEVEL 4 INTEGRATION
 // ======================================================
+
+// ======================================================
+// LEVEL 5 - COMMIT 1
+// ENCHANTED FLOWER GARDEN VARIABLES
+// ======================================================
+
+let level5Flowers = [];
+let level5FlowersCollected = 0;
+
+let level5Thorns = [];
+
+let level5Time = 50;
+let level5LastSecond = 0;
+
+// ======================================================
+// END OF LEVEL 5 COMMIT 1
+// ======================================================
