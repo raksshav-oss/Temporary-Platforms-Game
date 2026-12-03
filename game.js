@@ -3049,3 +3049,51 @@ function initializeLevel5Flowers() {
 // ======================================================
 // END OF LEVEL 5 COMMIT 2
 // ======================================================
+
+// ======================================================
+// LEVEL 5 - COMMIT 3
+// DRAW MAGICAL FLOWER GRAPHICS
+// ======================================================
+
+function drawLevel5Flowers() {
+
+    for (const flower of level5Flowers) {
+
+        if (flower.collected) {
+            continue;
+        }
+
+        const centerX = flower.x + flower.width / 2;
+        const centerY = flower.y + 10;
+
+        // Flower petals
+        ctx.fillStyle = "#FF69B4";
+
+        ctx.beginPath();
+        ctx.arc(centerX, centerY - 8, 6, 0, Math.PI * 2);
+        ctx.arc(centerX + 8, centerY, 6, 0, Math.PI * 2);
+        ctx.arc(centerX, centerY + 8, 6, 0, Math.PI * 2);
+        ctx.arc(centerX - 8, centerY, 6, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Flower center
+        ctx.fillStyle = "#FFD700";
+        ctx.beginPath();
+        ctx.arc(centerX, centerY, 5, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Flower stem
+        ctx.strokeStyle = "#228B22";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(centerX, centerY + 8);
+        ctx.lineTo(centerX, flower.y + flower.height);
+        ctx.stroke();
+
+    }
+
+}
+
+// ======================================================
+// END OF LEVEL 5 COMMIT 3
+// ======================================================
