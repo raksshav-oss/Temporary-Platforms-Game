@@ -580,7 +580,52 @@ function drawCrystals() {
     });
 
 }
+// ======================================================
+// LEVEL 3 - DRAW GLOWING MOONSTONES
+// ======================================================
 
+function drawMoonstones() {
+
+    moonstones.forEach(moonstone => {
+
+        if (moonstone.collected) return;
+
+        ctx.save();
+
+        ctx.shadowColor = "#B58CFF";
+        ctx.shadowBlur = 20;
+
+        ctx.fillStyle = "#A879FF";
+
+        ctx.beginPath();
+
+        ctx.moveTo(moonstone.x, moonstone.y - 18);
+        ctx.lineTo(moonstone.x + 13, moonstone.y);
+        ctx.lineTo(moonstone.x, moonstone.y + 18);
+        ctx.lineTo(moonstone.x - 13, moonstone.y);
+
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.shadowBlur = 0;
+
+        ctx.fillStyle = "#FFFFFF";
+
+        ctx.beginPath();
+
+        ctx.moveTo(moonstone.x, moonstone.y - 10);
+        ctx.lineTo(moonstone.x + 5, moonstone.y);
+        ctx.lineTo(moonstone.x, moonstone.y + 8);
+        ctx.lineTo(moonstone.x - 5, moonstone.y);
+
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.restore();
+
+    });
+
+}
 
 // ======================================================
 // LEVEL 2: DRAW MOVING THORN
@@ -860,6 +905,11 @@ function drawGame() {
         drawThornHazard();
 
     }
+    if (currentLevel === 3) {
+
+    drawMoonstones();
+
+}
 
     drawFinish();
 
