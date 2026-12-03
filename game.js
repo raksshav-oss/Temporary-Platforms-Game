@@ -3097,3 +3097,35 @@ function drawLevel5Flowers() {
 // ======================================================
 // END OF LEVEL 5 COMMIT 3
 // ======================================================
+
+// ======================================================
+// LEVEL 5 - COMMIT 4
+// ADD MAGICAL FLOWER COLLECTION
+// ======================================================
+
+function collectLevel5Flowers() {
+
+    for (const flower of level5Flowers) {
+
+        if (
+            !flower.collected &&
+            isColliding(player, flower)
+        ) {
+
+            flower.collected = true;
+
+            level5FlowersCollected++;
+
+            score += 25;
+
+            scoreDisplay.textContent = score;
+
+        }
+
+    }
+
+}
+
+// ======================================================
+// END OF LEVEL 5 COMMIT 4
+// ======================================================
