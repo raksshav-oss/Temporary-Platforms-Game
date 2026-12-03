@@ -3227,3 +3227,47 @@ function checkLevel5ThornCollision() {
 // ======================================================
 // END OF LEVEL 5 COMMIT 7
 // ======================================================
+
+// ======================================================
+// LEVEL 5 - COMMIT 8
+// ADD 50-SECOND COUNTDOWN TIMER
+// ======================================================
+
+function startLevel5Timer() {
+
+    level5Time = 50;
+    level5LastSecond = Date.now();
+
+    timerDisplay.textContent = level5Time;
+
+}
+
+function updateLevel5Timer() {
+
+    if (currentLevel !== 5 || !gameStarted || gameOver) {
+        return;
+    }
+
+    if (Date.now() - level5LastSecond >= 1000) {
+
+        level5Time--;
+
+        level5LastSecond = Date.now();
+
+        timerDisplay.textContent = level5Time;
+
+        if (level5Time <= 0) {
+
+            level5Time = 0;
+
+            endGame(false, "time");
+
+        }
+
+    }
+
+}
+
+// ======================================================
+// END OF LEVEL 5 COMMIT 8
+// ======================================================
