@@ -3203,3 +3203,27 @@ function drawLevel5Thorns() {
 // ======================================================
 // END OF LEVEL 5 COMMIT 6
 // ======================================================
+
+// ======================================================
+// LEVEL 5 - COMMIT 7
+// ADD THORN COLLISION DETECTION
+// ======================================================
+
+function checkLevel5ThornCollision() {
+
+    for (const thorn of level5Thorns) {
+
+        if (isColliding(player, thorn)) {
+
+            endGame(false, "thorn");
+            return;
+
+        }
+
+    }
+
+}
+
+// ======================================================
+// END OF LEVEL 5 COMMIT 7
+// ======================================================
