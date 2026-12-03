@@ -185,6 +185,28 @@ let timerInterval = null;
 let animationId = null;
 
 let currentLevel = 1;
+// ======================================================
+// LEVEL 3 - WHISPERING MOONLIGHT FOREST
+// ======================================================
+
+let moonstones = [];
+let moonstonesCollected = 0;
+
+const flyingOwl = {
+    x: 250,
+    y: 150,
+    width: 50,
+    height: 40,
+    speed: 2,
+    direction: 1
+};
+
+const magicalWind = {
+    active: false,
+    force: 0.8
+};
+
+let level3Time = 45;
 
 
 // ======================================================
